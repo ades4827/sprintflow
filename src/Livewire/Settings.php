@@ -51,6 +51,10 @@ class Settings extends Component
                 continue;
             }
 
+            $this->settings[$setting->group()]['title'] = method_exists($settings_group, 'title')
+                ? $settings_group::title()
+                : \Illuminate\Support\Str::ucfirst($setting->group());
+
             $this->settings[$setting->group()]['cols'] = 1;
             if(method_exists($settings_group, 'cols')) {
                 $this->settings[$setting->group()]['cols'] = (int) $settings_group::cols();
