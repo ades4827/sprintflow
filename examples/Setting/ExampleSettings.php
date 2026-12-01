@@ -62,6 +62,12 @@ class ExampleSettings extends Settings
         return 'general';
     }
 
+    // Section heading on the settings page (default: group name with first letter uppercase)
+    public static function title(): string
+    {
+        return 'Example';
+    }
+
     // Show in 2 columns on the settings page
     public static function cols(): int
     {
