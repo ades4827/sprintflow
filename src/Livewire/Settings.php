@@ -68,6 +68,9 @@ class Settings extends Component
                 if ($this->getDocsField($rp, 'formType')) {
                     $this->settings[$setting->group()]['properties'][$property_name]['type'] = $this->getDocsField($rp, 'formType');
                 }
+                if ($this->settings[$setting->group()]['properties'][$property_name]['type'] == 'select') {
+                    $this->settings[$setting->group()]['properties'][$property_name]['selectOptions'] = json_decode($this->getDocsField($rp, 'selectOptions'), true) ?? [];
+                }
                 if($this->livewire_component_library == 'wireui') {
                     if ($this->settings[$setting->group()]['properties'][$property_name]['type'] == 'wireUiSelect') {
                         $this->settings[$setting->group()]['properties'][$property_name]['wireUiSelectRoute'] = $this->getDocsField($rp, 'wireUiSelectRoute');

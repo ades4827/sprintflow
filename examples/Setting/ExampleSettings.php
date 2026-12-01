@@ -38,8 +38,8 @@ class ExampleSettings extends Settings
 
     /**
      * @param  string  $label  Field Title
-     * @param  string  $formType  wireUiNativeSelect
-     * @param  string  $wireUiNativeSelectOptions  [{"id":"url", "name": "Url"}, {"id":"storage", "name": "From storage/app/public/privacy.pdf"}]
+     * @param  string  $formType  select
+     * @param  string  $selectOptions  [{"id":"url", "name": "Url"}, {"id":"storage", "name": "From storage/app/public/privacy.pdf"}]
      */
     public string $selected_value;
 

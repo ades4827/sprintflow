@@ -14,10 +14,10 @@
     <x-input type="url" label="{{ $setting['name'] }}" description="{{ $setting['description'] }}" wire:model.live.debounce.500ms="settings.{{ $group_name }}.properties.{{ $setting_name }}.value"/>
 @elseif($setting['type'] === 'textarea')
     <x-textarea label="{{ $setting['name'] }}" description="{{ $setting['description'] }}" wire:model.live.debounce.500ms="settings.{{ $group_name }}.properties.{{ $setting_name }}.value"/>
-@elseif($setting['type'] === 'wireUiNativeSelect')
+@elseif($setting['type'] === 'wireUiNativeSelect' || $setting['type'] === 'select')
     <x-native-select label="{{ $setting['name'] }}" description="{{ $setting['description'] }}"
                      wire:model.live.debounce.500ms="settings.{{ $group_name }}.properties.{{ $setting_name }}.value"
-                     :options="$setting['wireUiNativeSelectOptions']"
+                     :options="$setting['type'] === 'select' ? $setting['selectOptions'] : $setting['wireUiNativeSelectOptions']"
                      option-label="name"
                      option-value="id"
                      placeholder="Seleziona un valore" />
