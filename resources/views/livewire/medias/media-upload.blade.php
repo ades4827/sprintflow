@@ -15,7 +15,7 @@
                  x-on:dragleave.prevent="isDropping = false"
             >
                 @if(!isset($medias['uploads'][$collection][$key]) || count($medias['uploads'][$collection][$key])==0 || $multiple )
-                    <div class="absolute top-0 bottom-0 left-0 right-0 z-30 rounded-md flex items-center justify-center bg-blue-500 opacity-90"
+                    <div class="absolute top-0 bottom-0 left-0 right-0 z-30 rounded-md flex items-center justify-center bg-primary-600 opacity-90"
                          x-show="isDropping"
                     >
                         <span class="text-3xl text-white">Trascina il file qui per caricarlo!</span>
@@ -31,7 +31,7 @@
                         <em class="italic text-slate-400">(oppure trascinalo qui)</em>
                         <div class="h-[2px] w-full mt-1">
                             <div
-                                class="bg-blue-500 h-[2px]"
+                                class="bg-primary-600 h-[2px]"
                                 style="transition: width 1s"
                                 :style="`width: ${progress}%;`"
                                 x-show="isUploading"
