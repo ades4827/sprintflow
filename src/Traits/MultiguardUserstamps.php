@@ -2,6 +2,10 @@
 
 namespace Ades4827\Sprintflow\Traits;
 
+/**
+ * @deprecated Use {@see PolymorphicUserstamps}: it eager loads creator/editor/destroyer of any guard
+ *             and needs no `userstamp_guard`. It requires the `*_by_type` columns, see examples/Userstamps/README.md.
+ */
 trait MultiguardUserstamps
 {
     use \Mattiverse\Userstamps\Traits\Userstamps;

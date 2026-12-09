@@ -75,7 +75,7 @@ Some features need extra packages. Install only what you use:
 | `laravel/sanctum`                  | `Models\User` (`HasApiTokens`)                                             |
 | `rappasoft/laravel-authentication-log` | `Models\User` (`AuthenticationLoggable`)                               |
 | `wildside/userstamps`              | `Models\User` (`Userstamps`)                                               |
-| `mattiverse/laravel-userstamps`    | `MultiguardUserstamps`                                                     |
+| `mattiverse/laravel-userstamps`    | `PolymorphicUserstamps`, `MultiguardUserstamps` (deprecated)               |
 | `fakerphp/faker`                   | `cache:test` command                                                       |
 
 ## Features
@@ -91,6 +91,7 @@ Some features need extra packages. Install only what you use:
 - [Datatable extension](examples/Datatable/README.md)
 - [Monthly log rotation](examples/LogRotate/README.md)
 - [PDF from Blade](examples/ToPDF/README.md)
+- [Userstamps for multiple guards](examples/Userstamps/README.md)
 
 ### Livewire
 

@@ -8,6 +8,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Only significant changes are listed; patch releases with minor fixes only are omitted
 (see the git history for the full list).
 
+## [5.6.25] - 2026-12-09
+
+### Added
+
+- `PolymorphicUserstamps` trait: `creator`, `editor` and `destroyer` are `MorphTo` relations, so records stamped by users
+  of different guards can be eager loaded together, in HTTP and in console. Requires the `created_by_type`,
+  `updated_by_type` and `deleted_by_type` columns ([guide](examples/Userstamps/README.md)).
+
+### Deprecated
+
+- `MultiguardUserstamps`: use `PolymorphicUserstamps` ([migration guide](examples/Userstamps/README.md#migrating-from-multiguarduserstamps)).
+
+## [5.6.24] - 2026-12-03
+
+### Fixed
+
+- Dark mode: media upload overlay uses the `primary` color, Flux table empty row has a dark background.
+
+## [5.6.23] - 2026-12-01
+
+### Added
+
+- Settings: optional static `title()` on a settings class for the section heading (default: group name with first letter uppercase).
+
+## [5.6.22] - 2026-12-01
+
+### Added
+
+- Settings: `select` form type for both Flux and WireUi, with options in the `@param string $selectOptions` doc field
+  (`wireUiNativeSelect` keeps working).
+
 ## [5.6.21] - 2026-11-19
 
 ### Added
