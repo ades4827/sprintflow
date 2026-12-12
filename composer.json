@@ -33,6 +33,7 @@
         "rappasoft/laravel-authentication-log": "Required by Models\\User (AuthenticationLoggable)",
         "spatie/laravel-medialibrary": "Required by media routes, FileAccessController, LivewireMediaTrait and CustomUrlGenerator",
         "wildside/userstamps": "Required by Models\\User (Userstamps)",
+        "wire-elements/modal": "Enables the sf.modal-edit component (ModalEdit)",
         "wireui/wireui": "Enables the sprintflow_wireui views and components"
     },
     "autoload": {

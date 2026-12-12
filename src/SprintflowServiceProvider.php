@@ -71,6 +71,9 @@ class SprintflowServiceProvider extends ServiceProvider
         Livewire::component('sf.admin-form', \Ades4827\Sprintflow\Livewire\AdminForm::class);
         Livewire::component('sf.user-edit-password', \Ades4827\Sprintflow\Livewire\UserEditPassword::class);
         Livewire::component('sf.user-form', \Ades4827\Sprintflow\Livewire\UserForm::class);
+        if (\Composer\InstalledVersions::isInstalled('wire-elements/modal')) {
+            Livewire::component('sf.modal-edit', \Ades4827\Sprintflow\Livewire\ModalEdit::class);
+        }
 
         if ($this->app->runningInConsole()) {
             $this->publishes([

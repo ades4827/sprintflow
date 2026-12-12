@@ -232,6 +232,23 @@ public function cities()
 
 Override one in a service provider: `Livewire::component('sf.admin-form', \App\Livewire\AdminForm::class);`.
 
+## Edit in a modal (`sf.modal-edit`)
+
+Requires `wire-elements/modal`. Renders the form `{component_folder}.{model}-form` with `is_modal = true`:
+
+```php
+$this->dispatch('openModal', 'sf.modal-edit', [
+    'modal_title' => 'Modifica amministratore',
+    'model' => Admin::classSlug(),
+    'component_folder' => 'admin.forms',
+    'load_entity' => true,        // pass the model as $admin, otherwise model_id
+    'model_class' => Admin::class,
+    'model_id' => $id,            // null to create
+]);
+```
+
+The form ends with `feedbackAndClose($message, true)`; tables refresh on `modelSaved`.
+
 ## Settings page (`sf.settings`)
 
 Builds an auto-saving form from the `spatie/laravel-settings` classes listed in `config('settings.settings')`. Requires the `settings.settings` permission. Each change is saved immediately with a toast.

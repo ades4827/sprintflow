@@ -17,4 +17,5 @@ return [
     'wait' => 'Attendi',
     'save_and_edit' => 'Salva e Modifica',
     'cancel' => 'Annulla',
+    'close' => 'Chiudi',
 ];

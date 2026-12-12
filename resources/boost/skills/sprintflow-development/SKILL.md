@@ -43,6 +43,7 @@ Sprintflow is a toolkit for Laravel admin panels: config-driven roles and permis
 | JSON for WireUI async selects | extend `Controllers\ApiController` (`simple()`, `translated()`, `getFromEnums()`...) | [utilities.md](references/utilities.md) |
 | Yajra datatables (legacy `crud.method = datatable`) | `CrudDatatableController` + `DataTables\EloquentDataTable` macros | [crud.md](references/crud.md) |
 | Monthly log files | `Logging\MonthlyLoggerFactory` channel | [utilities.md](references/utilities.md) |
+| Edit form in a modal | `sf.modal-edit` (wire-elements/modal) | [livewire.md](references/livewire.md) |
 | Date + time pickers on one datetime column | `DateAndTimeCast` | [utilities.md](references/utilities.md) |
 
 ## Conventions the package relies on
@@ -60,6 +61,7 @@ Sprintflow is a toolkit for Laravel admin panels: config-driven roles and permis
 |:--|:--|
 | `livewire/flux` | `sprintflow_fluxui::` views, `feedbackAndClose()`/`feedbackAndContinue()` toasts, `ValidFluxIcon` |
 | `wireui/wireui` | `sprintflow_wireui::` views, WireUI selects fed by `ApiController` |
+| `wire-elements/modal` | `sf.modal-edit` |
 | `spatie/laravel-medialibrary` | media routes, `FileAccessController`, `LivewireMediaTrait`, `CustomUrlGenerator`, `Models\Media` |
 | `carlos-meneses/laravel-mpdf` | `ToPdfTrait` |
 | `maatwebsite/excel` | `ExcelHelper` |

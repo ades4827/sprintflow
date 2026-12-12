@@ -75,6 +75,7 @@ Some features need extra packages. Install only what you use:
 | `laravel/sanctum`                  | `Models\User` (`HasApiTokens`)                                             |
 | `rappasoft/laravel-authentication-log` | `Models\User` (`AuthenticationLoggable`)                               |
 | `wildside/userstamps`              | `Models\User` (`Userstamps`)                                               |
+| `wire-elements/modal`              | `sf.modal-edit` (`ModalEdit`)                                              |
 | `mattiverse/laravel-userstamps`    | `PolymorphicUserstamps`, `MultiguardUserstamps` (deprecated)               |
 | `fakerphp/faker`                   | `cache:test` command                                                       |
 

@@ -17,4 +17,5 @@ return [
     'wait' => 'Wait',
     'save_and_edit' => 'Save and Edit',
     'cancel' => 'Cancel',
+    'close' => 'Close',
 ];
