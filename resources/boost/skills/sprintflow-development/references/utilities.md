@@ -61,6 +61,7 @@ Tabs are unstyled: the project imports `vendor/ades4827/sprintflow/resources/css
 | `TrimCast::class` | trims strings, empty string → `null` |
 | `TrimCast::class.':empty'` | trims strings, keeps empty string |
 | `YesBooleanCast::class` | DB boolean ↔ `'yes'` / `''` (for checkbox values) |
+| `DateAndTimeCast::class` | datetime ↔ `['carbon' => Carbon, 'date' => 'Y-m-d', 'time' => 'H:i:s']`; accepts that array (time `H:i` or `H:i:s`), Carbon or string. Bind `state.field.date` / `state.field.time` to a date and a time picker |
 
 ## Query scopes (`Ades4827\Sprintflow\Traits\Eloquent`)
 

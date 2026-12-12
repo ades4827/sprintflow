@@ -84,7 +84,7 @@ Some features need extra packages. Install only what you use:
 
 - [Models](examples/Models/README.md)
 - [Blade utils](examples/Blade/README.md)
-- Ready to use [Casts](src/Casts) (`DateCast`, `TrimCast`, `YesBooleanCast`)
+- Ready to use [Casts](src/Casts) (`DateCast`, `DateAndTimeCast`, `TrimCast`, `YesBooleanCast`)
 - [API generator for WireUi select](examples/API/README.md)
 - [Permission management](examples/Permission/README.md)
 - [CRUD system](examples/Crud/README.md)
