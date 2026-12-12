@@ -34,6 +34,35 @@ class AdminNotification extends Notification
     }
 
     /**
+     * Send one email to every user with the role: the first one as recipient, the others in cc.
+     *
+     * Example: AdminNotification::sendToAdmins(['Import fallito', 'File: clienti.csv']);
+     *
+     * @param  string|Htmlable|array<int, string>  $notification_body  An array is sent one row per line.
+     * @param  string  $type  "error" for the error template, anything else for a generic notice.
+     * @param  string  $role  Role whose users receive the email.
+     * @param  string  $guard  Guard of the role.
+     */
+    public static function sendToAdmins(string|Htmlable|array $notification_body, string $type = 'error', string $role = 'admin', string $guard = 'admin'): void
+    {
+        if (is_array($notification_body)) {
+            $notification_body = implode("\n", $notification_body);
+        }
+
+        $recipients = config('permission.models.role')::where('name', $role)
+            ->where('guard_name', $guard)
+            ->first()
+            ?->users;
+
+        if (! $recipients || $recipients->isEmpty()) {
+            return;
+        }
+
+        $firstRecipient = $recipients->shift();
+        $firstRecipient->notify(new static($notification_body, $type, $recipients->pluck('email')->all()));
+    }
+
+    /**
      * Get the notification's delivery channels.
      *
      * @return array<int, string>
