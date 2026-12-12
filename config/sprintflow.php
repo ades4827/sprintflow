@@ -113,7 +113,8 @@ return [
     'crud' => [
         'method' => 'livewire', // or 'datatable'
         'has_show' => false,
-        'verify_gates' => false
+        'verify_gates' => false,
+        'bind_route_models' => false,
     ],
 
     /*

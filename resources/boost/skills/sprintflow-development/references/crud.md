@@ -22,14 +22,7 @@ Override an irregular plural with `protected $class_plural = 'People';` on the m
 
 ## Wiring (done once per project)
 
-Route model binding, in a service provider `boot()`:
-
-```php
-foreach (config('sprintflow.crud_entity') as $model => $controller) {
-    Route::bind($model::classSlug(), fn ($id) => $model::findOrFail($id));
-    Route::bind('deleted_'.$model::classSlug(), fn ($id) => $model::withTrashed()->where('id', $id)->firstOrFail());
-}
-```
+Route model binding is automatic: the package binds `{model_slug}` and `{deleted_model_slug}` (with trashed) for every model in `crud_entity` (`crud.bind_route_models`, default `true`). Remove old `Route::bind()` loops from the project's service providers.
 
 Routes, inside the admin auth middleware group:
 
@@ -39,7 +32,7 @@ foreach (config('sprintflow.crud_entity') as $model => $controller) {
 }
 ```
 
-Check whether the project already has both loops: usually only the `crud_entity` entry is needed for a new section.
+Usually only the `crud_entity` entry is needed for a new section.
 
 ## Routes registered by `Route::crud()`
 

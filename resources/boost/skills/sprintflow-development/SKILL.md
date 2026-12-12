@@ -48,7 +48,7 @@ Sprintflow is a toolkit for Laravel admin panels: config-driven roles and permis
 
 - **Naming chain.** For model `BlogPost`: model slug `blog_post`, section slug `blog_posts`, URL `blog-posts`, route names `admin.blog_posts.index|create|edit|delete|restore`, permissions `blog_posts.view|create|update|delete|restore`, views `resources/views/admin/blog_posts/index.blade.php` and `form.blade.php`. Override the plural with `protected $class_plural = 'People';` on the model.
 - **CRUD routes use the `admin.` prefix.** The CRUD controllers redirect to `admin.{section}.index`, so register `Route::crud()` with `['name_prefix' => 'admin.']`.
-- **Route model binding is registered by the app**, not by the package: `Route::bind()` for `{model_slug}` and `deleted_{model_slug}` in a service provider (see [crud.md](references/crud.md)).
+- **Route model binding is automatic** for the models in `crud_entity` (`{model_slug}` and `{deleted_model_slug}`); do not add `Route::bind()` loops in the app.
 - **Permissions live in config.** Never create permissions/roles in migrations or ad-hoc seeders: add them to `permissions_seeder` and run `php artisan permission:refresh`.
 - **Livewire forms keep their data in `public array $state`**, validate `state.*` keys, check permissions in `mount()` and again in `submit()` (create vs update), and end with `feedbackAndClose()`.
 - **Translations** of package strings are under `sprintflow::view.*`, `sprintflow::crud.*`, `sprintflow::fields.*`.

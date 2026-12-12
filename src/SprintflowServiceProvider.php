@@ -43,6 +43,10 @@ class SprintflowServiceProvider extends ServiceProvider
             }
         });
 
+        if (config('sprintflow.crud.bind_route_models', true)) {
+            $this->bindCrudRouteModels();
+        }
+
         /*
          * Optional methods to load your package assets
          */
@@ -109,5 +113,29 @@ class SprintflowServiceProvider extends ServiceProvider
         $this->app->singleton('sprintflow', function () {
             return new Sprintflow;
         });
+    }
+
+    /**
+     * Bind the route parameters used by Route::crud() for every model in "sprintflow.crud_entity":
+     * {model_slug} resolves an active model, {deleted_model_slug} also a soft-deleted one.
+     */
+    protected function bindCrudRouteModels(): void
+    {
+        foreach (config('sprintflow.crud_entity', []) as $model => $controller) {
+            if (! method_exists($model, 'classSlug')) {
+                continue;
+            }
+
+            Route::bind($model::classSlug(), fn ($id) => $model::findOrFail($id));
+
+            Route::bind('deleted_'.$model::classSlug(), function ($id) use ($model) {
+                $query = $model::query();
+                if (method_exists($model, 'bootSoftDeletes')) {
+                    $query->withTrashed();
+                }
+
+                return $query->where('id', $id)->firstOrFail();
+            });
+        }
     }
 }

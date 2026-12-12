@@ -21,22 +21,10 @@ Add Model in sprintflow config:
 ],
 ```
 
-This new value is needed in "RouteServiceProvider" on "boot" to register a model binder for a wildcard like this:
-```
-foreach (config('sprintflow.crud_entity') as $model => $controller) {
-    // always with trashed
-    //Route::model($model::classSlug(), $model);
-   
-    Route::bind($model::classSlug(), function ($id) use ($model) {
-        return $model::findOrFail($id);
-    });
-    Route::bind('deleted_'.$model::classSlug(), function ($id) use ($model) {
-        return $model::withTrashed()->where('id', $id)->firstOrFail();
-    });
-}
-```
+The package binds the route parameters `{model_slug}` and `{deleted_model_slug}` (also soft-deleted) for every model in `crud_entity`.
+To bind them yourself, set `'crud' => ['bind_route_models' => false]`.
 
-and in routes like this:
+Register the routes like this:
 ```
 foreach (config('sprintflow.crud_entity') as $model => $controller) {
     Route::crud($model, $controller, ['name_prefix' => 'admin.']);
