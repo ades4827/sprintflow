@@ -8,6 +8,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Only significant changes are listed; patch releases with minor fixes only are omitted
 (see the git history for the full list).
 
+## [5.6.28] - 2026-12-12
+
+### Added
+
+- Route model binding for the models in `crud_entity` is registered by the package (`crud.bind_route_models`, default `true`):
+  remove the `Route::bind()` loop from the project.
+- `DateAndTimeCast`: datetime column split in `date` and `time`, for a date picker and a time picker.
+- `<x-sprintflow::messages />` and `<x-sprintflow::validation-errors />`: validation errors and session `status` / `error` messages.
+- `<x-sf::theme-colors />` with the `theme` config section: CSS variables for the primary and secondary palettes.
+- `Views\Composers\MenuComposer` with the `menus` config section: shares the menus and finds the active entry.
+- `Controllers\AdminPageController`: permissions summary, settings and status pages (Flux), layout in `admin_pages.layout`.
+  The status page checks debug in production, Laravel caches, pending migrations, disk space, writable folders,
+  storage links, database size and latency, Redis (when used) and Linux uptime, memory and CPU cores.
+- `sf.modal-edit` (`ModalEdit`): edit form in a `wire-elements/modal` modal.
+- `AdminNotification::sendToAdmins()`: one email to every user with the admin role.
+
+### Changed
+
+- `Livewire\Tables\Table`: `columns()` is optional, adds `$search` with `HasSearchableOptions` and refreshes on `modelSaved`.
+
+### Fixed
+
+- The Flux form footer used `<x-auth-validation-errors>`, a component of the host app.
+
+## [5.6.27] - 2026-12-12
+
+### Added
+
+- Flux and WireUI views for `sf.admin-form`, `sf.user-form` and `sf.user-edit-password`.
+
+### Changed
+
+- `AdminNotification`: plain string bodies are escaped (pass an `HtmlString` for HTML), greeting and salutation fixed.
+
+### Fixed
+
+- `Models\User::canRestore()` checked the `users` table also for admins.
+
+## [5.6.26] - 2026-12-12
+
+### Added
+
+- Laravel Boost skill `sprintflow-development` in `resources/boost/skills`.
+
 ## [5.6.25] - 2026-12-09
 
 ### Added

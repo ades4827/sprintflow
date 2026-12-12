@@ -43,7 +43,12 @@ Sprintflow is a toolkit for Laravel admin panels: config-driven roles and permis
 | JSON for WireUI async selects | extend `Controllers\ApiController` (`simple()`, `translated()`, `getFromEnums()`...) | [utilities.md](references/utilities.md) |
 | Yajra datatables (legacy `crud.method = datatable`) | `CrudDatatableController` + `DataTables\EloquentDataTable` macros | [crud.md](references/crud.md) |
 | Monthly log files | `Logging\MonthlyLoggerFactory` channel | [utilities.md](references/utilities.md) |
+| Flash messages / validation errors in the layout | `<x-sprintflow::messages />`, `<x-sprintflow::validation-errors />` | [utilities.md](references/utilities.md) |
+| Primary/secondary palette from a hex color | `<x-sf::theme-colors />` + `theme` config | [utilities.md](references/utilities.md) |
+| Sidebar menu with permissions and active entry | `Views\Composers\MenuComposer` + `menus` config | [utilities.md](references/utilities.md) |
+| Permissions summary, settings, status pages | `Controllers\AdminPageController` | [utilities.md](references/utilities.md) |
 | Edit form in a modal | `sf.modal-edit` (wire-elements/modal) | [livewire.md](references/livewire.md) |
+| Email to all admins | `AdminNotification::sendToAdmins()` | [utilities.md](references/utilities.md) |
 | Date + time pickers on one datetime column | `DateAndTimeCast` | [utilities.md](references/utilities.md) |
 
 ## Conventions the package relies on

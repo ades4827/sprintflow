@@ -18,4 +18,9 @@ return [
     'save_and_edit' => 'Save and Edit',
     'cancel' => 'Cancel',
     'close' => 'Close',
+    'permissions_summary' => 'Permissions summary',
+    'permission' => 'Permission',
+    'role' => 'Role',
+    'settings' => 'Settings',
+    'status' => 'System status',
 ];

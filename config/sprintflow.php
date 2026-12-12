@@ -136,6 +136,50 @@ return [
         'inject_route' => false,
         'file_access_controller' => \Ades4827\Sprintflow\Controllers\FileAccessController::class,
         'find_method' => 'uuid', // id or uuid
-    ]
+    ],
+
+    /*
+     |--------------------------------------------------------------------------
+     | Theme colors (<x-sf::theme-colors /> in the <head>)
+     |--------------------------------------------------------------------------
+     |
+     | Each color generates the CSS variables --color-{name}-50 ... --color-{name}-900.
+     | base_shade is the shade the hex color represents.
+     */
+    'theme' => [
+        'colors' => [
+            'primary' => [
+                'hex' => env('THEME_PRIMARY_COLOR', '#6b7280'),
+                'base_shade' => env('THEME_PRIMARY_BASE_SHADE', 500),
+            ],
+            'secondary' => [
+                'hex' => env('THEME_SECONDARY_COLOR', '#cbd5e1'),
+                'base_shade' => env('THEME_SECONDARY_BASE_SHADE', 500),
+            ],
+        ],
+    ],
+
+    /*
+     |--------------------------------------------------------------------------
+     | Menus (Views\Composers\MenuComposer)
+     |--------------------------------------------------------------------------
+     |
+     | 'view_variable' => [MenuClass::class, 'method'], the method returns the menu entries.
+     | The active entry is searched in the menus in this order.
+     */
+    'menus' => [
+        // 'admin_menu' => [\App\Main\Menu::class, 'admin'],
+    ],
+
+    /*
+     |--------------------------------------------------------------------------
+     | Admin pages (Controllers\AdminPageController)
+     |--------------------------------------------------------------------------
+     |
+     ! layout component used by the permissions, settings and status pages
+     */
+    'admin_pages' => [
+        'layout' => 'layouts::admin',
+    ],
 
 ];

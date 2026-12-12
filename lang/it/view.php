@@ -18,4 +18,9 @@ return [
     'save_and_edit' => 'Salva e Modifica',
     'cancel' => 'Annulla',
     'close' => 'Chiudi',
+    'permissions_summary' => 'Riepilogo permessi',
+    'permission' => 'Permesso',
+    'role' => 'Ruolo',
+    'settings' => 'Impostazioni',
+    'status' => 'Stato sistema',
 ];

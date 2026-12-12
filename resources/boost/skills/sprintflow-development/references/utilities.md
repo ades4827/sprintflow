@@ -181,3 +181,33 @@ Blade side: `<x-select :async-data="route('api.roles.index')" option-label="read
     ],
 ],
 ```
+
+## Admin layout
+
+### Messages
+
+`<x-sprintflow::messages />` once in the admin layout: validation errors plus session `status` / `error` (set by the CRUD controllers and `feedbackAndClose()`). `<x-sprintflow::validation-errors class="mb-5" />` for the errors only. Flux callouts, plain Tailwind without Flux.
+
+### Theme colors
+
+`<x-sf::theme-colors />` in the `<head>` prints `--color-{name}-50 … 900` for every color in `config('sprintflow.theme.colors')` (`['primary' => ['hex' => '#6b7280', 'base_shade' => 500], ...]`, hex from `THEME_PRIMARY_COLOR` / `THEME_SECONDARY_COLOR`).
+
+### Menu
+
+Entries live in the project (e.g. `App\Main\Menu::admin()`), listed in `config('sprintflow.menus')` as `'admin_menu' => [\App\Main\Menu::class, 'admin']`. Register `View::composer('*app.sidebar', \Ades4827\Sprintflow\Views\Composers\MenuComposer::class)`: the layout gets one variable per menu plus `$first_level_active_index`, `$second_level_active_index`, `$page_name`. Entry keys: `title`, `icon`, `route_name`, `params`, `permission`, `order`, `sub_menu`.
+
+### Permissions summary, settings and status pages
+
+```php
+use Ades4827\Sprintflow\Controllers\AdminPageController;
+
+Route::get('/permission-list', [AdminPageController::class, 'permission_list'])->name('admin.permission_list');
+Route::get('/settings', [AdminPageController::class, 'settings'])->name('admin.settings');
+Route::get('/status', [AdminPageController::class, 'status'])->name('admin.status');
+```
+
+Flux views, permissions `settings.permission_list|settings|status`, layout from `config('sprintflow.admin_pages.layout')` (default `layouts::admin`).
+
+### Notify the admins
+
+`AdminNotification::sendToAdmins(['Import fallito', 'File: clienti.csv'], 'error', role: 'admin', guard: 'admin')`: one email to the first user with the role, the others in cc. Rows are escaped, one per line; pass an `HtmlString` for trusted HTML.

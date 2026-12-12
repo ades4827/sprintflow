@@ -1,5 +1,5 @@
 <div class="@if(isset($class)) {{ $class }} @else mt-5 @endif">
-    <x-auth-validation-errors class="mb-5" :errors="$errors" />
+    <x-sprintflow::validation-errors class="mb-5" />
 	<div class="grid grid-cols-3 gap-x-4 gap-y-2">
 		<div>
 			@if(method_exists($this, 'removeItem') && $entity)

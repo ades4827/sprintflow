@@ -89,6 +89,7 @@ Some features need extra packages. Install only what you use:
 - [API generator for WireUi select](examples/API/README.md)
 - [Permission management](examples/Permission/README.md)
 - [CRUD system](examples/Crud/README.md)
+- [Admin layout tools](examples/AdminLayout/README.md): flash messages, theme colors, menu, permissions/settings/status pages, edit in modal, admin notifications
 - [Datatable extension](examples/Datatable/README.md)
 - [Monthly log rotation](examples/LogRotate/README.md)
 - [PDF from Blade](examples/ToPDF/README.md)
