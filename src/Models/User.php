@@ -95,15 +95,19 @@ class User extends Authenticatable implements MustVerifyEmail
         return $name;
     }
 
+    /**
+     * A deleted account can be restored only if no active account of the same model
+     * (users for User, admins for Admin) has taken its original email in the meantime.
+     */
     public function canRestore(): bool
     {
-        $email = explode(self::DELETE_TOKEN, $this->email);
+        $email = explode(self::DELETE_TOKEN, $this->email, 2);
 
-        if (! User::where('email', $email[1])->exists()) {
-            return true;
+        if (count($email) < 2) {
+            return false;
         }
 
-        return false;
+        return ! static::where('email', $email[1])->exists();
     }
 
     public function canImpersonate(): bool
