@@ -34,7 +34,7 @@
     @endif
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-5 text-sm">
-    	<div class="box py-10 text-center">
+    	<div class="box py-10 text-center min-w-0">
             <flux:icon.computer-desktop class="text-primary-500 mx-auto size-12" />
             <div class="font-medium text-base mt-3">Software</div>
             @isset($artifact_version['version'])<div class="text-slate-500 mt-2 w-3/4 mx-auto">{{ $artifact_version['version'] }}</div>@endisset
@@ -42,7 +42,7 @@
             @isset($artifact_version['buildDate'])<div class="text-slate-500 mt-1 w-3/4 mx-auto"><span class="font-medium">Release Date</span> {{ \Illuminate\Support\Carbon::parse($artifact_version['buildDate'])->format('d/m/Y H:i') }}</div>@endisset
         </div>
 
-        <div class="box py-10 text-center">
+        <div class="box py-10 text-center min-w-0">
             <flux:icon.code-bracket class="text-primary-500 mx-auto size-12" />
             <div class="font-medium text-base mt-3">Laravel</div>
             <div class="text-slate-500 mt-2 w-3/4 mx-auto">v{{ Illuminate\Foundation\Application::VERSION }}</div>
@@ -62,7 +62,7 @@
                     }],
                 ];
             @endphp
-            <div class="flex justify-center gap-3 mt-4">
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mt-4 px-3">
                 @foreach($app_checks as $check)
                     <flux:tooltip :content="$check['label']">
                         <flux:icon :icon="$check['icon']" variant="mini" @class(['text-slate-500' => $check['ok'], 'text-red-600' => ! $check['ok']]) />
@@ -71,7 +71,7 @@
             </div>
         </div>
 
-        <div class="box py-10 text-center">
+        <div class="box py-10 text-center min-w-0">
             <flux:icon.cube class="text-primary-500 mx-auto size-12" />
             <div class="font-medium text-center text-base mt-3">Packages</div>
             <div class="text-slate-500 mt-2 w-3/4 mx-auto"><span class="font-medium">Livewire</span> v{{ \Composer\InstalledVersions::getVersion('livewire/livewire') }}</div>
