@@ -60,11 +60,12 @@ namespace App\Livewire;
 
 use Ades4827\Sprintflow\Traits\LivewireFileValidationTrait;
 use Ades4827\Sprintflow\Traits\LivewireMediaTrait;
+use Ades4827\Sprintflow\Traits\LivewireUtilsTrait;
 use Livewire\Component;
 
 class ModelForm extends Component
 {
-    use LivewireFileValidationTrait, LivewireMediaTrait;
+    use LivewireFileValidationTrait, LivewireMediaTrait, LivewireUtilsTrait;
     
     public array $medias;
     
@@ -101,10 +102,19 @@ class ModelForm extends Component
         }
     }
     
+    // richiamato dal pulsante di eliminazione della lista media (non è incluso nel trait)
+    public function removeMedia($media_id, $collection_name)
+    {
+        $this->checkPermission('models.update');
+        if ($id = $this->removeMediaItem($media_id, $this->model_id, $collection_name)) {
+            unset($this->medias['collections'][$this->model_id][$collection_name][$id]);
+        }
+    }
+    
     public function submit()
     {
         $this->validate();
-        $this->validateCollections(new Model, Model::COLLECTION_ATTACHMENT);
+        $this->validateMediaCollections(new Model, Model::COLLECTION_ATTACHMENT);
 
         // create or update Model
         $model = Model::findOrFail($this->model_id);

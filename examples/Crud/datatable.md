@@ -101,16 +101,23 @@ Feel free to override any methods if necessary like in UserController.php
 
 The "Route::crud" (SprintflowServiceProvider.php:boot) is a route macro to summarize the following code:
 ```
-Route::group(['prefix' => 'users'], function () {
-    Route::controller(UserController::class)->group(function () {
-        Route::get('/datatable', 'datatable')->name('admin.users.datatable');
-        Route::get('/index', 'index')->name('admin.users.index');
-        Route::get('/create/{role?}', 'create')->name('admin.users.create');
-        Route::get('/{user}/edit', 'edit')->name('admin.users.edit');
-        Route::get('/{user}/restore', 'restore')->withTrashed()->name('admin.users.restore');
-        Route::get('/{user}/delete', 'delete')->name('admin.users.delete');
-        Route::post('/{user}/status', 'changeStatus')->name('admin.users.changeStatus');
-    });
+Route::controller(UserController::class)->group(function () {
+    Route::get('users', 'index')->name('admin.users.index');
+    Route::get('users/create', 'create')->name('admin.users.create');
+    Route::get('users/{user}/edit', 'edit')->withTrashed()->name('admin.users.edit');
+    Route::get('users/{deleted_user}/restore', 'restore')->withTrashed()->name('admin.users.restore');
+    Route::get('users/{user}/delete', 'destroy')->name('admin.users.delete');
+
+    // only with 'crud.has_show' => true
+    Route::get('users/{user}/view', 'show')->withTrashed()->name('admin.users.view');
+
+    // only with 'crud.method' => 'datatable'
+    Route::get('users/datatable', 'datatable')->name('admin.users.datatable');
+    Route::post('users/{user}/status', 'changeStatus')->name('admin.users.changeStatus');
 });
 ```
+
+The URL uses the plural slug of the model with dashes (`BlogPost` → `blog-posts`), the route names use underscores (`admin.blog_posts.index`).
+
+The controllers redirect to `admin.{section}.index` after delete/restore, so use `'name_prefix' => 'admin.'`.
 

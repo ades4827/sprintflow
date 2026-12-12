@@ -1,6 +1,6 @@
 # Make PDF from blade
 
-Adds functionality for working with permissions of [Laravel-permission](https://spatie.be/docs/laravel-permission)
+Generate PDF files from Blade views or from existing PDF templates with [mPDF](https://mpdf.github.io/) (via [laravel-mpdf](https://github.com/mccarlosen/laravel-mpdf))
 
 ## Usage
 
