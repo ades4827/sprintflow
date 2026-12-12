@@ -51,7 +51,7 @@ class UserEditPassword extends Component
 
         try {
             if (!Hash::check($this->state['current_password'], $user->password)) {
-                $this->addError('state.current_password', __('admin.error_message.wrong_password'));
+                $this->addError('state.current_password', __('sprintflow::view.wrong_password'));
                 return;
             }
 
@@ -60,7 +60,7 @@ class UserEditPassword extends Component
             }
             $user->save();
 
-            $return_message = __('admin.users.password_confirm_update');
+            $return_message = __('sprintflow::view.password_updated');
 
             if (\Composer\InstalledVersions::isInstalled('livewire/flux')) {
                 $this->reset('state');

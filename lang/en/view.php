@@ -23,4 +23,7 @@ return [
     'role' => 'Role',
     'settings' => 'Settings',
     'status' => 'System status',
+    'no_result' => 'No results',
+    'wrong_password' => 'The current password is incorrect',
+    'password_updated' => 'Password updated successfully',
 ];

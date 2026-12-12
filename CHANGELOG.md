@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Only significant changes are listed; patch releases with minor fixes only are omitted
 (see the git history for the full list).
 
+## [5.6.29]
+
+### Fixed
+
+- `UserEditPassword` and the generic table view used translation keys of the host app (`admin.*`): they now use `sprintflow::view.*`.
+- `AdminResetPassword` showed the link expiry of the default password broker instead of the `admins` one
+  (configurable with `AdminResetPassword::$broker`).
+
 ## [5.6.28] - 2026-12-12
 
 ### Added

@@ -53,7 +53,7 @@
             </tr>
         @empty
             <tr>
-                <td class="py-3 px-6 flex items-center" colspan="{{ count($this->columns()) }}">{{ __('admin.no_result') }}</td>
+                <td class="py-3 px-6 flex items-center" colspan="{{ count($this->columns()) }}">{{ __('sprintflow::view.no_result') }}</td>
             </tr>
         @endforelse
         </tbody>
