@@ -163,7 +163,10 @@ class PostTable extends Table
 
 Base class API:
 
-- properties: `$perPage = 10`, `$sortBy`, `$sortDirection`, `$filters` (changing a filter resets the page);
+- properties: `$perPage = 10`, `$sortBy`, `$sortDirection`, `$filters` (changing a filter resets the page), `$search` (texts of the searchable selects; `HasSearchableOptions` is included);
+- `columns()` is optional: tables with their own `render()` view can skip it;
+- re-renders on the `modelSaved` event (sent by `feedbackAndClose()`/`feedbackAndContinue()` in a modal);
+- add `Livewire\WithoutUrlPagination` in the subclass to keep the page out of the URL;
 - `data()` (computed): `query()` + sort + `paginate($perPage)`;
 - `sort($key)`: toggles direction on the same key;
 - default view `sprintflow::livewire.table.table` (generic markup, uses Font Awesome sort icons). With Flux, projects usually render their own view and use `<x-sprintflow::table.empty />` for the empty state.
