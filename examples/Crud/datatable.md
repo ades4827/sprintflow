@@ -2,6 +2,14 @@
 
 Make Crud faster
 
+## Requirements
+
+The datatable method needs Yajra datatables, which is not installed by the package:
+
+```bash
+composer require yajra/laravel-datatables-oracle
+```
+
 ## Usage
 
 Enable method in config

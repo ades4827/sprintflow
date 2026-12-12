@@ -89,7 +89,7 @@ Follow the layout component and markup of the existing sections in the project.
 
 ## Datatable variant (legacy, `crud.method = datatable`)
 
-Uses Yajra datatables with server-side JSON. Prefer the Livewire variant for new projects; use this one only if the project already does.
+Uses Yajra datatables with server-side JSON. Prefer the Livewire variant for new projects; use this one only if the project already does. It needs `yajra/laravel-datatables-oracle` (`^12.0|^13.0`), which is not installed by the package: `composer require yajra/laravel-datatables-oracle`.
 
 - `CrudDatatableController`: the form view receives `{model_slug}_id` (null on create).
 - `CrudDatatableEntityController`: the form view receives the model as `${model_slug}`.

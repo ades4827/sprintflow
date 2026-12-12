@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Only significant changes are listed; patch releases with minor fixes only are omitted
 (see the git history for the full list).
 
+## [5.6.30]
+
+### Changed
+
+- **BREAKING:** `yajra/laravel-datatables-oracle` moved from `require` to `suggest`: projects using the datatable CRUD
+  (`crud.method = datatable`) or `DataTables\EloquentDataTable` must require it (`composer require yajra/laravel-datatables-oracle`).
+
 ## [5.6.29]
 
 ### Fixed

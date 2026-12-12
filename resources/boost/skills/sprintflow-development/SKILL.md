@@ -72,7 +72,7 @@ Sprintflow is a toolkit for Laravel admin panels: config-driven roles and permis
 | `maatwebsite/excel` | `ExcelHelper` |
 | `propaganistas/laravel-phone` | `LivewirePhonesTrait` |
 | `mattiverse/laravel-userstamps` | `PolymorphicUserstamps`, `MultiguardUserstamps` |
-| `yajra/laravel-datatables-oracle` | datatable CRUD and `EloquentDataTable` (required dependency) |
+| `yajra/laravel-datatables-oracle` | datatable CRUD (`CrudDatatableController`, `CrudDatatableEntityController`) and `EloquentDataTable` |
 
 ## Artisan commands
 

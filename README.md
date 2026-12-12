@@ -78,6 +78,7 @@ Some features need extra packages. Install only what you use:
 | `wire-elements/modal`              | `sf.modal-edit` (`ModalEdit`)                                              |
 | `mattiverse/laravel-userstamps`    | `PolymorphicUserstamps`, `MultiguardUserstamps` (deprecated)               |
 | `fakerphp/faker`                   | `cache:test` command                                                       |
+| `yajra/laravel-datatables-oracle`  | Datatable CRUD (`crud.method = datatable`), `CrudDatatableController`, `CrudDatatableEntityController`, `DataTables\EloquentDataTable` |
 
 ## Features
 

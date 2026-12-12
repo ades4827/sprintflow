@@ -4,6 +4,12 @@ Extend datatable with custom columns
 
 ## Installation
 
+Install Yajra datatables, which is not installed by the package:
+
+```bash
+composer require yajra/laravel-datatables-oracle
+```
+
 Add Model in datatables config:
 ```
 'engines' => [
