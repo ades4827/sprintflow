@@ -51,7 +51,7 @@ class UserEditPassword extends Component
 
         try {
             if (!Hash::check($this->state['current_password'], $user->password)) {
-                $this->addError('current_password', __('admin.error_message.wrong_password'));
+                $this->addError('state.current_password', __('admin.error_message.wrong_password'));
                 return;
             }
 
@@ -60,8 +60,17 @@ class UserEditPassword extends Component
             }
             $user->save();
 
-            $route_name = 'admin.users.editPassword';
             $return_message = __('admin.users.password_confirm_update');
+
+            if (\Composer\InstalledVersions::isInstalled('livewire/flux')) {
+                $this->reset('state');
+
+                return $this->is_modal
+                    ? $this->feedbackAndClose($return_message, true)
+                    : $this->feedbackAndContinue($return_message);
+            }
+
+            $route_name = 'admin.users.editPassword';
             if ($this->is_modal) {
                 $route_name = null;
             }
@@ -75,6 +84,6 @@ class UserEditPassword extends Component
 
     public function render()
     {
-        return view('sprintflow::livewire.user-edit-password');
+        return view($this->uiKitView('livewire.user-edit-password'));
     }
 }

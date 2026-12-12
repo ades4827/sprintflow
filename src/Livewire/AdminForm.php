@@ -127,16 +127,16 @@ class AdminForm extends Component
             $admin->roles()->sync($this->state['roles']);
 
             $route_name = 'admin.admins.index';
-            $options = ['table_to_refresh' => '#admins-table'];
             $return_message = 'Utente aggiornato correttamente';
             if ($this->model_id === null) {
                 $return_message = 'Utente creato correttamente';
             }
-            if ($this->is_modal) {
-                $route_name = null;
+
+            if (\Composer\InstalledVersions::isInstalled('livewire/flux')) {
+                return $this->feedbackAndClose($return_message, $this->is_modal, ['route_name' => $route_name]);
             }
 
-            return $this->return($return_message, $route_name, $options);
+            return $this->return($return_message, $this->is_modal ? null : $route_name, ['table_to_refresh' => '#admins-table']);
         } catch (Exception $e) {
             report($e);
             $this->addError('exception', $e->getMessage());
@@ -145,6 +145,6 @@ class AdminForm extends Component
 
     public function render()
     {
-        return view('sprintflow::livewire.admin-form');
+        return view($this->uiKitView('livewire.admin-form'));
     }
 }
